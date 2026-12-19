@@ -23,12 +23,9 @@ export default defineNuxtConfig({
       link: [
         { rel: 'icon', type: 'image/svg+xml', href: '/favicon.svg' },
         { rel: 'icon', type: 'image/x-icon', href: '/favicon.ico' },
-        { rel: 'preconnect', href: 'https://fonts.googleapis.com' },
-        { rel: 'preconnect', href: 'https://fonts.gstatic.com', crossorigin: '' },
-        {
-          rel: 'stylesheet',
-          href: 'https://fonts.googleapis.com/css2?family=DM+Mono:wght@300;400;500&family=Space+Grotesk:wght@500;700&display=swap'
-        }
+        { rel: 'preload', as: 'font', type: 'font/woff2', href: '/fonts/dm-mono-400.woff2', crossorigin: '' },
+        { rel: 'preload', as: 'font', type: 'font/woff2', href: '/fonts/dm-mono-500.woff2', crossorigin: '' },
+        { rel: 'preload', as: 'font', type: 'font/woff2', href: '/fonts/space-grotesk-700.woff2', crossorigin: '' }
       ]
     }
   },
@@ -46,6 +43,7 @@ export default defineNuxtConfig({
     { path: '~/components', pathPrefix: false }
   ],
   css: [
+    '~/assets/css/fonts.scss',
     '~/assets/css/global.scss'
   ],
   modules: [
