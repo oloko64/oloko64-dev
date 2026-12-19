@@ -11,7 +11,7 @@ Personal portfolio of Reinaldo Rozato Junior: bio, tech stack, projects, contact
 | Styling | Sass (SCSS) with CSS custom properties; no UI framework |
 | HTTP | axios |
 | Linting | ESLint 10 flat config via [`@nuxt/eslint`](https://eslint.nuxt.com/) |
-| Type checking | `vue-tsc` / TypeScript 5 |
+| Type checking | `vue-tsc` / TypeScript 6 |
 | Git hooks | husky + commitlint ([Conventional Commits](https://www.conventionalcommits.org/)) |
 | Runtime | Node.js `24.22.0` (see `.nvmrc`), Yarn 1 (`packageManager` field) |
 

@@ -19,7 +19,7 @@
 <script setup lang="ts">
 const links = [
   {
-    name: 'Nuxt.js',
+    name: 'Nuxt 4',
     link: 'https://nuxt.com/'
   },
   {
