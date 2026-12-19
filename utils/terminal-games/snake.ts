@@ -1,3 +1,4 @@
+import { GAME_META } from './catalog'
 import { COLORS, clearScreen, drawHud, type GameDefinition } from './types'
 
 interface Cell { x: number, y: number }
@@ -15,9 +16,7 @@ const DIRS: Record<string, Cell> = {
 }
 
 export const snake: GameDefinition = {
-  id: 'snake',
-  title: 'snake',
-  controls: 'arrows/WASD or swipe to steer',
+  ...GAME_META.snake,
   create: (g) => {
     const cols = Math.floor(g.width / CELL)
     const rows = Math.floor((g.height - 24) / CELL)

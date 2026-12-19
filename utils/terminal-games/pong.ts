@@ -1,3 +1,4 @@
+import { GAME_META } from './catalog'
 import { COLORS, FONT, clearScreen, type GameDefinition } from './types'
 
 const WIN_SCORE = 7
@@ -5,9 +6,7 @@ const PADDLE_W = 8
 const BALL = 8
 
 export const pong: GameDefinition = {
-  id: 'pong',
-  title: 'pong',
-  controls: 'W/S or ↑/↓ or drag to move · first to 7',
+  ...GAME_META.pong,
   create: (g) => {
     const { width, height } = g
     const paddleH = Math.max(44, height * 0.18)

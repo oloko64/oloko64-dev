@@ -1,14 +1,13 @@
-import { asteroids } from './asteroids'
-import { pong } from './pong'
-import { snake } from './snake'
 import type { GameDefinition } from './types'
+import type { TerminalGameId } from './catalog'
 
-export type { GameDefinition, GameEnd } from './types'
+export { TERMINAL_GAME_LIST, type TerminalGameInfo, type TerminalGameId } from './catalog'
+export type { Game, GameDefinition, GameEnd } from './types'
 
-export const TERMINAL_GAMES: Record<string, GameDefinition> = {
-  snake,
-  pong,
-  asteroids
+const gameLoaders: Record<TerminalGameId, () => Promise<GameDefinition>> = {
+  snake: () => import('./snake').then(({ snake }) => snake),
+  pong: () => import('./pong').then(({ pong }) => pong),
+  asteroids: () => import('./asteroids').then(({ asteroids }) => asteroids)
 }
 
 const HIGH_SCORES_KEY = 'oloko64:high-scores'
@@ -32,4 +31,10 @@ export const recordHighScore = (id: string, score: number) => {
     // Storage blocked: the score just isn't remembered
   }
   return { best: score, isNew: score > 0 }
+}
+
+export const loadTerminalGame = async (id: string): Promise<GameDefinition> => {
+  const loader = gameLoaders[id as TerminalGameId]
+  if (!loader) throw new Error(`Unknown game: ${id}`)
+  return loader()
 }

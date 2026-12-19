@@ -35,7 +35,8 @@ export default defineNuxtConfig({
   hooks: {
     'build:manifest' (manifest) {
       for (const [id, chunk] of Object.entries(manifest)) {
-        if (`${id} ${chunk.src ?? ''} ${chunk.file ?? ''}`.includes('HeroScene')) {
+        const name = `${id} ${chunk.src ?? ''} ${chunk.file ?? ''}`
+        if (['HeroScene', 'DevTerminalPanel', 'BugHunter', 'terminal-games'].some(part => name.includes(part))) {
           chunk.prefetch = false
         }
       }

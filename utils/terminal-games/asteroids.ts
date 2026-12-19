@@ -1,3 +1,4 @@
+import { GAME_META } from './catalog'
 import { COLORS, clearScreen, drawHud, type GameDefinition } from './types'
 
 interface Rock {
@@ -31,9 +32,7 @@ const SIZES = [34, 18, 9]
 const POINTS = [20, 50, 100]
 
 export const asteroids: GameDefinition = {
-  id: 'asteroids',
-  title: 'asteroids',
-  controls: '←/→ or A/D rotate · ↑/W thrust · space shoot',
+  ...GAME_META.asteroids,
   create: (g) => {
     const { width, height } = g
     const ship = { x: width / 2, y: height / 2, vx: 0, vy: 0, angle: -Math.PI / 2, invulnerable: 2 }
