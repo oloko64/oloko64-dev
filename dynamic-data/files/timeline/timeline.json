@@ -1,5 +1,46 @@
 [
   {
+    "date-published": "19/12/2026",
+    "title": "Building Forecast, my weather app for Android",
+    "content": "How I built a fast, private hourly weather app for Android with Rust, Tauri, and Svelte.",
+    "full-content": [
+      "Forecast is my new Android weather app and the mobile sibling of cli-forecast-rs, the terminal version where the Rust core started. The goal is simple: a fast, private hourly weather forecast with no accounts, no API keys, and no trackers. Just the forecast.",
+      "The app is built with Tauri 2. The interface uses SvelteKit and Svelte 5, while the Rust core handles weather and place lookups. I also wrote the home-screen widget in Kotlin, which draws the forecast chart on a Canvas and keeps itself updated in the background.",
+      "Most of the interface is about the forecast itself. You can view the weather hour by hour, drag across the chart to scrub through the day, and choose between 3, 7, 10, or 16 days in Celsius or Fahrenheit. It also includes animated weather icons, a map picker for choosing a location, light and dark themes with three color palettes, and support for English and Brazilian Portuguese.",
+      "Privacy is a core part of the app. There are no accounts, ads, or analytics, and the web view is not allowed to access the network. Weather and place requests go through Rust over rustls, settings are stored only on the phone, and GPS coordinates are rounded before they are used or saved.",
+      "Forecast uses Open-Meteo by default and falls back to MET Norway if the first provider fails. If one provider fails three times in a row, the app switches to the other for a while and tells you. Forecasts refresh automatically while the app is open, and the home-screen widget refreshes in the background too. The map picker uses MapLibre GL with OpenFreeMap.",
+      "Building Forecast was a great way to explore how far I could take a Rust core across a mobile app. The core handles the HTTP client, retries, provider fallback, geocoding, and settings, so cross-compiling for Android needs only the NDK and no OpenSSL. I am really happy with how the app turned out, and I am looking forward to improving it further."
+    ],
+    "read-time": "2 min read",
+    "read-text": "Read More...",
+    "read-links": [
+      {
+        "text": "Forecast on GitHub",
+        "link": "https://github.com/oloko64/forecast-rs-mobile"
+      },
+      {
+        "text": "cli-forecast-rs",
+        "link": "https://github.com/oloko64/cli-forecast-rs"
+      },
+      {
+        "text": "Tauri 2",
+        "link": "https://tauri.app/"
+      },
+      {
+        "text": "Svelte 5",
+        "link": "https://svelte.dev/"
+      },
+      {
+        "text": "Open-Meteo",
+        "link": "https://open-meteo.com/"
+      },
+      {
+        "text": "MET Norway",
+        "link": "https://api.met.no/"
+      }
+    ]
+  },
+  {
     "date-published": "13/11/2022",
     "title": "Publishing my first Rust crate",
     "content": "How I built and published my first Rust crate to crates.io.",
