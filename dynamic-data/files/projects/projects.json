@@ -1,5 +1,11 @@
 [
   {
+    "title": "Forecast",
+    "content": "A fast, private hourly weather app for Android with a Rust core and a Svelte interface.",
+    "language": "Rust, Svelte, Kotlin, Typescript",
+    "link": "https://github.com/oloko64/forecast-rs-mobile"
+  },
+  {
     "title": "oloko64-dev",
     "content": "The website where you are right now. Built using the Nuxt.js framework.",
     "language": "Typescript",
