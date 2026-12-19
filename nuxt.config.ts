@@ -32,6 +32,15 @@ export default defineNuxtConfig({
       ]
     }
   },
+  hooks: {
+    'build:manifest' (manifest) {
+      for (const [id, chunk] of Object.entries(manifest)) {
+        if (`${id} ${chunk.src ?? ''} ${chunk.file ?? ''}`.includes('HeroScene')) {
+          chunk.prefetch = false
+        }
+      }
+    }
+  },
   components: [
     { path: '~/components', pathPrefix: false }
   ],
