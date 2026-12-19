@@ -17,7 +17,7 @@
               <img
                 class="keycap__icon"
                 :class="{ 'keycap__icon--invert': icon.invert }"
-                :src="`/img/tech_stack/${icon.name}.png`"
+                :src="`/img/tech_stack/${icon.name}.webp`"
                 :alt="icon.alt"
                 loading="lazy"
               >

@@ -6,7 +6,7 @@
       <slot />
     </main>
     <SiteFooter />
-    <BugHunter />
+    <BugHunterMount />
     <DevTerminal />
   </div>
 </template>

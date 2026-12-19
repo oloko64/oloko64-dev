@@ -2,6 +2,8 @@
 
 Personal portfolio of Reinaldo Rozato Junior: bio, tech stack, projects, contact form and a timeline of posts. It's a Nuxt 4 app, prerendered to static HTML, with a WebGL hero scene and scroll/pointer-driven animations.
 
+Maintenance reference and full project map: [`_docs/index.md`](_docs/index.md).
+
 ## Tech stack
 
 | Area | Tooling |
@@ -11,7 +13,7 @@ Personal portfolio of Reinaldo Rozato Junior: bio, tech stack, projects, contact
 | Styling | Sass (SCSS) with CSS custom properties; no UI framework |
 | HTTP | axios |
 | Linting | ESLint 10 flat config via [`@nuxt/eslint`](https://eslint.nuxt.com/) |
-| Type checking | `vue-tsc` / TypeScript 5 |
+| Type checking | `vue-tsc` / TypeScript 6 |
 | Git hooks | husky + commitlint ([Conventional Commits](https://www.conventionalcommits.org/)) |
 | Runtime | Node.js `24.22.0` (see `.nvmrc`), Yarn 1 (`packageManager` field) |
 
@@ -68,6 +70,7 @@ utils/api.ts                API calls and data types
 assets/css/global.scss      Design tokens, base styles, shared utilities and animations
 dynamic-data/files/         projects.json and timeline.json (content source)
 public/img/                 Profile picture, contact icons, tech stack icons
+_docs/                      Project map and maintenance index
 ```
 
 ## How it works
@@ -81,7 +84,7 @@ Timeline entries use kebab-case keys (`date-published`, `full-content`, `read-ti
 `ContactForm.vue` sends `{ contact, subject, body }` to an AWS Lambda function URL (`/v1/send-message`) through `sendContactEmail` in `utils/api.ts`.
 
 ### 3D hero
-- `HeroScene.client.vue` is client-only and is loaded through `<LazyHeroScene>`. three.js and TresJS end up in their own chunk, which the browser only prefetches; they're not part of the entry bundle.
+- `HeroScene.client.vue` is client-only and is loaded through `<LazyHeroScene>`. three.js and TresJS end up in their own chunk, whose prefetch hint is disabled so it loads only when the scene renders; they're not part of the entry bundle.
 - The render loop (`useLoop`) stops while the hero is off-screen or the tab is hidden.
 - The device pixel ratio is capped at 1.5.
 - If WebGL isn't available or the user prefers reduced motion, a static CSS gradient and grid are shown instead.

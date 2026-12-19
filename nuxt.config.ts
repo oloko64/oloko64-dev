@@ -21,20 +21,29 @@ export default defineNuxtConfig({
         { name: 'format-detection', content: 'telephone=no' }
       ],
       link: [
+        { rel: 'icon', type: 'image/svg+xml', href: '/favicon.svg' },
         { rel: 'icon', type: 'image/x-icon', href: '/favicon.ico' },
-        { rel: 'preconnect', href: 'https://fonts.googleapis.com' },
-        { rel: 'preconnect', href: 'https://fonts.gstatic.com', crossorigin: '' },
-        {
-          rel: 'stylesheet',
-          href: 'https://fonts.googleapis.com/css2?family=DM+Mono:wght@300;400;500&family=Space+Grotesk:wght@500;700&display=swap'
-        }
+        { rel: 'preload', as: 'font', type: 'font/woff2', href: '/fonts/dm-mono-400.woff2', crossorigin: '' },
+        { rel: 'preload', as: 'font', type: 'font/woff2', href: '/fonts/dm-mono-500.woff2', crossorigin: '' },
+        { rel: 'preload', as: 'font', type: 'font/woff2', href: '/fonts/space-grotesk-700.woff2', crossorigin: '' }
       ]
+    }
+  },
+  hooks: {
+    'build:manifest' (manifest) {
+      for (const [id, chunk] of Object.entries(manifest)) {
+        const name = `${id} ${chunk.src ?? ''} ${chunk.file ?? ''}`
+        if (['HeroScene', 'DevTerminalPanel', 'BugHunter', 'terminal-games'].some(part => name.includes(part))) {
+          chunk.prefetch = false
+        }
+      }
     }
   },
   components: [
     { path: '~/components', pathPrefix: false }
   ],
   css: [
+    '~/assets/css/fonts.scss',
     '~/assets/css/global.scss'
   ],
   modules: [

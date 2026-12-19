@@ -23,9 +23,12 @@
             :read-links="block.readLinks"
           />
         </div>
-        <div v-else class="timeline__loading">
+        <div v-else-if="!timelineLoaded" class="timeline__loading">
           <AppSpinner label="Loading timeline" />
         </div>
+        <p v-else class="timeline__error">
+          <span class="timeline__error-prompt">error:</span> couldn't load the timeline right now — try again later.
+        </p>
       </Transition>
     </div>
   </div>
@@ -36,6 +39,7 @@ const { timeline, fetchTimeline } = useData()
 
 const list = useTemplateRef<HTMLElement>('list')
 const progress = ref(0)
+const timelineLoaded = ref(false)
 
 // Fills the glowing line as the list scrolls through the middle of the viewport
 let frame = 0
@@ -52,7 +56,9 @@ const onScroll = () => {
 watch(list, () => nextTick(onScroll))
 
 onMounted(() => {
-  fetchTimeline()
+  fetchTimeline().finally(() => {
+    timelineLoaded.value = true
+  })
   window.addEventListener('scroll', onScroll, { passive: true })
   window.addEventListener('resize', onScroll, { passive: true })
 })
@@ -117,5 +123,13 @@ onBeforeUnmount(() => {
   display: flex;
   justify-content: center;
   margin-top: 80px;
+}
+
+.timeline__error {
+  color: var(--text-dim);
+}
+
+.timeline__error-prompt {
+  color: var(--danger);
 }
 </style>

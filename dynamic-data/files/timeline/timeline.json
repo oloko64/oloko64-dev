@@ -1,16 +1,57 @@
 [
   {
+    "date-published": "19/12/2026",
+    "title": "Building Forecast, my weather app for Android",
+    "content": "How I built a fast, private hourly weather app for Android with Rust, Tauri, and Svelte.",
+    "full-content": [
+      "Forecast is my new Android weather app and the mobile sibling of cli-forecast-rs, the terminal version where the Rust core started. The goal is simple: a fast, private hourly weather forecast with no accounts, no API keys, and no trackers. Just the forecast.",
+      "The app is built with Tauri 2. The interface uses SvelteKit and Svelte 5, while the Rust core handles weather and place lookups. I also wrote the home-screen widget in Kotlin, which draws the forecast chart on a Canvas and keeps itself updated in the background.",
+      "Most of the interface is about the forecast itself. You can view the weather hour by hour, drag across the chart to scrub through the day, and choose between 3, 7, 10, or 16 days in Celsius or Fahrenheit. It also includes animated weather icons, a map picker for choosing a location, light and dark themes with three color palettes, and support for English and Brazilian Portuguese.",
+      "Privacy is a core part of the app. There are no accounts, ads, or analytics, and the web view is not allowed to access the network. Weather and place requests go through Rust over rustls, settings are stored only on the phone, and GPS coordinates are rounded before they are used or saved.",
+      "Forecast uses Open-Meteo by default and falls back to MET Norway if the first provider fails. If one provider fails three times in a row, the app switches to the other for a while and tells you. Forecasts refresh automatically while the app is open, and the home-screen widget refreshes in the background too. The map picker uses MapLibre GL with OpenFreeMap.",
+      "Building Forecast was a great way to explore how far I could take a Rust core across a mobile app. The core handles the HTTP client, retries, provider fallback, geocoding, and settings, so cross-compiling for Android needs only the NDK and no OpenSSL. I am really happy with how the app turned out, and I am looking forward to improving it further."
+    ],
+    "read-time": "2 min read",
+    "read-text": "Read More...",
+    "read-links": [
+      {
+        "text": "Forecast on GitHub",
+        "link": "https://github.com/oloko64/forecast-rs-mobile"
+      },
+      {
+        "text": "cli-forecast-rs",
+        "link": "https://github.com/oloko64/cli-forecast-rs"
+      },
+      {
+        "text": "Tauri 2",
+        "link": "https://tauri.app/"
+      },
+      {
+        "text": "Svelte 5",
+        "link": "https://svelte.dev/"
+      },
+      {
+        "text": "Open-Meteo",
+        "link": "https://open-meteo.com/"
+      },
+      {
+        "text": "MET Norway",
+        "link": "https://api.met.no/"
+      }
+    ]
+  },
+  {
     "date-published": "13/11/2022",
     "title": "Publishing my first Rust crate",
-    "content": "The process of publishing my first Rust crate to crates.io",
+    "content": "How I built and published my first Rust crate to crates.io.",
     "full-content": [
-      "As we know Heroku was one of the most popular free deployment platforms for web services, but on 22/11/2022 it will be no longer the case.",
-      "As I was looking for a excuse to learn a Rust API I took the chance and rebuild the API that was sending emails of this website using Actix Web, One of the fastest APIs out there and the publishing on another platform, render.com in this case.",
-      "But there was a problem, the official Sendgrid package that I was using before in Python was not available in Rust, so I had to create my own crate to send emails using Sendgrid API, as the ones available were not working or were not compatible to run inside another tokio runtime.",
-      "Creating the package was not the biggest challenge, as I am a bit familiar with the language, but I never had created or published a package before, so I had to learn how to do it.",
-      "The first steps were the basic ones, create a lib package, create a repository on GitHub. Creating the first version was super easy, the process was simple and well documented",
-      "After I published the package I felt the need to make super easy to other people to use it, so it began, the process of creating a documentation, making all the available functions intuitive, and also adding some tests to make sure that the package was working as expected and I do not make any regressions in the future.",
-      "This whole process was awesome, I learned a lot about Rust, and also about the process of publishing a package, and I am super happy that I did it, and I am looking forward to create more packages in the future."
+      "Heroku was one of the most popular free platforms for deploying web services, but that would no longer be the case on 22/11/2022.",
+      "I was looking for an excuse to learn how to build an API in Rust, so I took the opportunity to rebuild the API that sent emails from this website using Actix Web, one of the fastest web frameworks out there, and to host it on render.com instead.",
+      "There was one problem: the official SendGrid package I had been using in Python was not available in Rust. The existing Rust options either did not work or were not compatible with running inside another Tokio runtime, so I had to create my own crate to send emails through the SendGrid API.",
+      "Building the crate was not the biggest challenge, since I was already somewhat familiar with Rust. The harder part was that I had never created or published a package before, so I had to learn how to do it.",
+      "I started with the basics: creating a library package and setting up a GitHub repository. Building the first version was straightforward; the process was simple and well documented.",
+      "After publishing the package, I wanted to make it as easy as possible for other people to use. That led me to write documentation, make all the available functions intuitive, and add tests to make sure the package worked as expected and that I would not introduce regressions in the future.",
+      "The whole process was awesome: I learned a lot about Rust and about publishing a package, and I am very happy that I did it. I look forward to creating more packages in the future."
     ],
     "read-time": "2 min read",
     "read-text": "Read More...",
@@ -32,12 +73,12 @@
   {
     "date-published": "22/08/2022",
     "title": "Migrating this website to Nuxt.js",
-    "content": "The main reasons of why I migrate this site from Gridsome to Nuxt.js",
+    "content": "Why I migrated this site from Gridsome to Nuxt.js.",
     "full-content": [
-      "I was very familiar with the Gridsome framework and it is sad that it is no longer kept up to date, especially due to lack of sponsors.",
-      "Nuxt.js is a framework very similar to Gridsome but kept up to date and with some very good features such as Server Side Rendering (SSR).",
-      "I've had been looking at this framework for some time (Nuxt.js), but now it seemed like a good opportunity to jump right in and get to know this technology, it was a great experience with both frameworks.",
-      "I took advantage of this rewrite and made multiple improvements to the code, such as adding Typescript, simplifying some components, and adding sass to the project, making it way easier to improve in the future."
+      "I was very familiar with the Gridsome framework, and it is sad that it is no longer kept up to date, especially due to a lack of sponsors.",
+      "Nuxt.js is a framework very similar to Gridsome, but it is actively maintained and offers useful features such as server-side rendering (SSR).",
+      "I had been looking at Nuxt.js for some time, and this seemed like a good opportunity to jump in and get to know the technology. It was a great experience working with both frameworks.",
+      "I took advantage of this rewrite to make several improvements to the code, such as adding TypeScript, simplifying some components, and adding Sass to the project, making it much easier to improve in the future."
     ],
     "read-time": "1 min read",
     "read-text": "Read More...",
@@ -46,12 +87,12 @@
   {
     "date-published": "13/08/2022",
     "title": "Creating this website",
-    "content": "Here I tell why I created this website, the technologies I used and the things I want to improve.",
+    "content": "Why I created this website, what I built it with, and what I still want to improve.",
     "full-content": [
-      "This is my second website, which I made using the tools I know at the moment. The first one was made using React and was way more complex than it should had been.",
-      "This one focus on the basic features first, using tools that are made for this type of content. Then later on I will add more features as I need them.",
-      "It was created using Gridsome, a really cool Jamstack framework for building static generated websites using Vue under the hud.",
-      "I was not happy with my old website and it was very hard to update it, so I decided to create a new one. I used Vue and Gridsome for the frontend and a simple file server to provide the data for this timeline."
+      "This is my second website, built with the tools I knew at the time. The first one was made with React and was much more complex than it needed to be.",
+      "This one focuses on the basic features first, using tools made for this type of content. I will add more features later as I need them.",
+      "It was built with Gridsome, a really cool Jamstack framework for creating static websites using Vue under the hood.",
+      "I was not happy with my old website and found it very hard to update, so I decided to create a new one. I used Vue and Gridsome for the frontend and a simple file server to provide the data for this timeline."
     ],
     "read-time": "1 min read",
     "read-text": "Read More...",
