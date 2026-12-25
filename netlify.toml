@@ -2,9 +2,9 @@
 # every push/merge to main goes to production, pull requests get deploy previews.
 
 [build]
-  command = "yarn generate"
+  command = "pnpm generate"
   # On Netlify (NETLIFY=true) Nuxt uses the netlify-static preset, which outputs to dist/
-  # rather than .output/public/ like a local `yarn generate` does
+  # rather than .output/public/ like a local `pnpm generate` does
   publish = "dist"
 
 [build.environment]

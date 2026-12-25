@@ -1,0 +1,23 @@
+# pnpm 12 config. Settings live here, not in package.json#pnpm.
+#
+# Security overrides for transitive dependencies:
+# - tar and minimatch are pinned to patched, mature releases.
+# - readdir-glob 3.x depends on vulnerable minimatch 10.x; 4.0.1 uses minimatch 11.
+# - @mapbox/node-pre-gyp 2.0.3 still depends on vulnerable tar 7.x and uses tar 7's
+#   stream/callback API. Upstream merged tar 8 support in v3.0.0, but npm still only
+#   serves 2.0.3. Pin the exact upstream commit until 3.0.0 is published, then replace
+#   this override with the npm 3.0.0 release. The commit has no lifecycle scripts.
+# - pnpm 12 cannot exempt one Git override from blockExoticSubdeps, so it is disabled
+#   only while the temporary Git pin exists. Restore the default (true) afterward.
+blockExoticSubdeps: false
+
+# Only these dependencies need lifecycle scripts for Nuxt's build/dev tooling.
+allowBuilds:
+  "@parcel/watcher": true
+  esbuild: true
+
+overrides:
+  "@mapbox/node-pre-gyp": "github:mapbox/node-pre-gyp#75b1a736847ca65c7d59d6ae16543a835eb20227"
+  minimatch: "11.0.22"
+  readdir-glob: "4.0.1"
+  tar: "8.2.0"
