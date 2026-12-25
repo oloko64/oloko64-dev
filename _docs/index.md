@@ -6,7 +6,7 @@ Quick reference for maintaining the site: what exists, where things live, how da
 
 Personal portfolio of Reinaldo Rozato Junior — bio, tech stack, projects, contact form, and a timeline of posts. Built with Nuxt 4, Vue 3, TypeScript, and TresJS/three.js. Prerendered to static HTML for Netlify.
 
-- **Runtime:** Node.js `24.22.0` (`.nvmrc`), Yarn 1.22 (`packageManager` in `package.json`)
+- **Runtime:** Node.js `24.22.0` (`.nvmrc`), pnpm `12.30.1` (`packageManager` in `package.json`)
 - **Framework:** Nuxt `4.7.1`, Vue `3.5.48`, TypeScript `6.0.3`
 - **3D:** `@tresjs/core` + `three`
 - **Styling:** Sass/SCSS with CSS variables in `assets/css/global.scss`; no UI framework
@@ -18,14 +18,14 @@ Personal portfolio of Reinaldo Rozato Junior — bio, tech stack, projects, cont
 
 ```bash
 nvm use              # Node 24.22.0
-yarn install         # also runs nuxt prepare and husky
-yarn dev             # http://localhost:3000
-yarn lint
-yarn typecheck
-yarn generate        # static HTML in .output/public/
+pnpm install         # also runs nuxt prepare and husky
+pnpm dev             # http://localhost:3000
+pnpm lint
+pnpm typecheck
+pnpm generate        # static HTML in .output/public/
 ```
 
-`yarn build` builds the Node server variant; `yarn preview` serves the latest build/generate output. On Netlify, Nuxt's static preset writes generated files to `dist/`; locally `yarn generate` writes to `.output/public/`.
+`pnpm build` builds the Node server variant; `pnpm preview` serves the latest build/generate output. On Netlify, Nuxt's static preset writes generated files to `dist/`; locally `pnpm generate` writes to `.output/public/`.
 
 ## Routes
 
@@ -184,17 +184,18 @@ Current deliberate decisions:
 When changing lazy loading, rebuild and inspect:
 
 ```bash
-yarn generate
+pnpm generate
 grep -o '<link[^>]*rel="prefetch"[^>]*>' .output/public/index.html || true
 ls -lh .output/public/_nuxt/*.js | sort -k5 -hr | head
 ```
 
 ## CI, deployment, and conventions
 
-- **CI:** `.github/workflows/ci.yml` runs on PRs and pushes to `main`: `yarn install --frozen-lockfile`, `yarn lint`, `yarn typecheck`, `yarn generate`.
-- **Netlify:** `netlify.toml` runs `yarn generate`, publishes `dist`, uses Node `24.22.0`, and skips Husky on build machines (`HUSKY=0`). Pushes/merges to `main` deploy production; PRs get deploy previews.
+- **CI:** `.github/workflows/ci.yml` runs on PRs and pushes to `main`: `pnpm install --frozen-lockfile`, `pnpm lint`, `pnpm typecheck`, `pnpm generate`.
+- **Netlify:** `netlify.toml` runs `pnpm generate`, publishes `dist`, uses Node `24.22.0`, and skips Husky on build machines (`HUSKY=0`). Pushes/merges to `main` deploy production; PRs get deploy previews.
 - **Commits:** commitlint enforces Conventional Commits via Husky (`feat:`, `fix:`, `docs:`, `chore:`, etc.).
-- **Dependencies:** TypeScript is on 6.x because 7.x is not yet supported by `typescript-eslint`/`vue-tsc`; `@types/node` is `^24` to match the Node 24 runtime. `@nuxt/kit`, `rolldown`, `vite`, and `@vue/compiler-sfc` are declared dev dependencies to satisfy Yarn 1 peer warnings; keep them aligned with Nuxt/Vue when upgrading.
+- **Dependencies:** TypeScript is on 6.x because 7.x is not yet supported by `typescript-eslint`/`vue-tsc`; `@types/node` is `^24` to match the Node 24 runtime. `@nuxt/kit`, `rolldown`, `vite`, and `@vue/compiler-sfc` are declared dev dependencies to satisfy peer dependency requirements; keep them aligned with Nuxt/Vue when upgrading.
+- **Security overrides / temporary pin:** `pnpm-workspace.yaml` overrides `tar` (`8.2.0`), `minimatch` (`11.0.22`), and `readdir-glob` (`4.0.1`) to patched releases. `@mapbox/node-pre-gyp` is pinned to upstream commit `75b1a736847ca65c7d59d6ae16543a835eb20227` (v3.0.0) because npm still serves 2.0.3, which depends on vulnerable tar 7 and breaks with tar 8's API. The commit has no lifecycle scripts; `blockExoticSubdeps` is disabled only while this Git pin exists. When `@mapbox/node-pre-gyp@3.0.0` is published on npm, switch the override to registry `3.0.0` and restore the default `blockExoticSubdeps: true`. Do not force tar 8 over node-pre-gyp 2.0.3; its tar stream/callback calls break.
 - **No test framework** is configured; validate changes with lint, typecheck, generate, and a local browser check.
 
 ## Known follow-ups / gotchas

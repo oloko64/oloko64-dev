@@ -15,36 +15,36 @@ Maintenance reference and full project map: [`_docs/index.md`](_docs/index.md).
 | Linting | ESLint 10 flat config via [`@nuxt/eslint`](https://eslint.nuxt.com/) |
 | Type checking | `vue-tsc` / TypeScript 6 |
 | Git hooks | husky + commitlint ([Conventional Commits](https://www.conventionalcommits.org/)) |
-| Runtime | Node.js `24.22.0` (see `.nvmrc`), Yarn 1 (`packageManager` field) |
+| Runtime | Node.js `24.22.0` (see `.nvmrc`), pnpm `12.30.1` (`packageManager` field) |
 
 ## Getting started
 
-Requirements: Node.js **24.15+** (or 22.22+) and Yarn 1.22. Current Nuxt and Nitro packages won't install on older Node versions.
+Requirements: Node.js **24.15+** (or 22.22+) and pnpm `12.30.1`. Current Nuxt and Nitro packages won't install on older Node versions.
 
 ```bash
 nvm use          # picks up the version from .nvmrc
-yarn install     # also runs `nuxt prepare` (types) and `husky` (git hooks)
-yarn dev         # http://localhost:3000 with HMR
+pnpm install     # also runs `nuxt prepare` (types) and `husky` (git hooks)
+pnpm dev         # http://localhost:3000 with HMR
 ```
 
 ## Commands
 
 | Command | What it does |
 | --- | --- |
-| `yarn dev` | Start the dev server with hot module replacement on `localhost:3000`. |
-| `yarn build` | Production build for a Node server (output in `.output/`, run with `node .output/server/index.mjs`). |
-| `yarn generate` | Prerender every route to static HTML in `.output/public/`; this is what gets deployed. |
-| `yarn preview` | Serve the latest `build`/`generate` output locally to check it before deploying. |
-| `yarn lint` | Run ESLint over the project. |
-| `yarn lintfix` | Run ESLint and auto-fix what it can. |
-| `yarn typecheck` | Type-check `.ts` and `.vue` files with `vue-tsc`. |
-| `yarn postinstall` | `nuxt prepare`: regenerates `.nuxt/` types and the ESLint config. Runs automatically after install. |
+| `pnpm dev` | Start the dev server with hot module replacement on `localhost:3000`. |
+| `pnpm build` | Production build for a Node server (output in `.output/`, run with `node .output/server/index.mjs`). |
+| `pnpm generate` | Prerender every route to static HTML in `.output/public/`; this is what gets deployed. |
+| `pnpm preview` | Serve the latest `build`/`generate` output locally to check it before deploying. |
+| `pnpm lint` | Run ESLint over the project. |
+| `pnpm lintfix` | Run ESLint and auto-fix what it can. |
+| `pnpm typecheck` | Type-check `.ts` and `.vue` files with `vue-tsc`. |
+| `pnpm postinstall` | `nuxt prepare`: regenerates `.nuxt/` types and the ESLint config. Runs automatically after install. |
 
 Commit messages are validated by commitlint in the `commit-msg` hook, so use the conventional format, e.g. `feat: add x`, `fix: y`, `chore: z`.
 
 ## Deployment
 
-The site is hosted on Netlify, which is linked to this repository. Every merge (push) to `main` triggers a production deploy, and pull requests get deploy previews. The build settings live in [`netlify.toml`](netlify.toml): Netlify runs `yarn generate` and publishes `dist` (on Netlify, Nuxt's static preset writes there instead of `.output/public`).
+The site is hosted on Netlify, which is linked to this repository. Every merge (push) to `main` triggers a production deploy, and pull requests get deploy previews. The build settings live in [`netlify.toml`](netlify.toml): Netlify runs `pnpm generate` and publishes `dist` (on Netlify, Nuxt's static preset writes there instead of `.output/public`).
 
 ## Project structure
 
