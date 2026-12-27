@@ -1,5 +1,38 @@
 [
   {
+    "date-published": "26/12/2026",
+    "title": "Building askpad, my desktop API client",
+    "content": "How I built a small, native API client for HTTP, GraphQL and WebSocket with Rust, Git-friendly files and no cloud.",
+    "full-content": [
+      "askpad is my new desktop API client for HTTP, GraphQL and WebSocket. It is written in Rust, has no browser inside, and is built around a simple idea: no account, no cloud, and your requests are plain JSON files that you own.",
+      "Each collection is a folder and each request is one readable JSON file. You can copy them, compare them, or keep them in Git. askpad can pull and push the collections folder with the Git installed on your computer, and it never syncs by itself. Before a push, it shows the changed files and anything that looks like a secret. Secret values stay out of the collection files and are encrypted on your computer.",
+      "The app covers the work I usually do with an API client: variables and environments, headers and auth per folder, OAuth 2 with client credentials or browser login with PKCE, client certificates, system or custom HTTP and SOCKS5 proxies, and JSONPath to move values from a response into variables. It also copies requests as curl, JavaScript, Python, Rust or Go.",
+      "Import and export matter when trying to replace an existing client. askpad imports OpenAPI, Swagger, Postman, Insomnia, Bruno and curl, and exports collections for askpad or Postman. Secrets are left out unless you export an encrypted file with a password for moving them to another computer.",
+      "Privacy shaped a lot of the design. There is no telemetry, it checks for updates only when you click, and it sends, pulls or pushes only when you ask. Secrets, cookies, history, deleted items and open tabs are encrypted from the first start, and you can add a password on top. The app has dark and light themes and tabs that survive a restart.",
+      "askpad is open source under the MIT license. You can download a build from the releases page or install it from source with Cargo."
+    ],
+    "read-time": "2 min read",
+    "read-text": "Read More...",
+    "read-links": [
+      {
+        "text": "askpad on GitHub",
+        "link": "https://github.com/oloko64/askpad"
+      },
+      {
+        "text": "askpad releases",
+        "link": "https://github.com/oloko64/askpad/releases"
+      },
+      {
+        "text": "Git",
+        "link": "https://git-scm.com/"
+      },
+      {
+        "text": "Rust",
+        "link": "https://www.rust-lang.org/"
+      }
+    ]
+  },
+  {
     "date-published": "19/12/2026",
     "title": "Building Forecast, my weather app for Android",
     "content": "How I built a fast, private hourly weather app for Android with Rust, Tauri, and Svelte.",
