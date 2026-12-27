@@ -1,6 +1,6 @@
 [
   {
-    "title": "askpad",
+    "title": "Askpad",
     "content": "A small, native desktop API client for HTTP, GraphQL and WebSocket, with Git-friendly JSON files.",
     "language": "Rust",
     "link": "https://github.com/oloko64/askpad"
