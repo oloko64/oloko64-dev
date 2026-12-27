@@ -1,5 +1,11 @@
 [
   {
+    "title": "Askpad",
+    "content": "A small, native desktop API client for HTTP, GraphQL and WebSocket, with Git-friendly JSON files.",
+    "language": "Rust",
+    "link": "https://github.com/oloko64/askpad"
+  },
+  {
     "title": "Forecast",
     "content": "A fast, private hourly weather app for Android with a Rust core and a Svelte interface.",
     "language": "Rust, Svelte, Kotlin, Typescript",
