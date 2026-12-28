@@ -1,7 +1,7 @@
 <template>
   <section id="contact" class="section contact">
     <div class="container">
-      <SectionTitle index="04" title="contact information" />
+      <SectionTitle index="05" title="contact information" />
 
       <div class="contact__grid">
         <div v-reveal class="contact__intro">

@@ -53,12 +53,12 @@ app.vue                     Root: layout + page outlet, inline script that enabl
 nuxt.config.ts              Head/meta, page transition, modules, Tres custom-element handling
 layouts/default.vue         Nav, cursor glow, main slot, footer
 pages/
-  index.vue                 Home: hero → about → stack → projects → contact
+  index.vue                 Home: hero → about → stack → apps → projects → contact
   timeline.vue              Timeline of posts with a scroll-filled progress line
   apps/morsa/               Morsa app page, privacy policy and terms of service
 components/                 Auto-imported by file name (pathPrefix disabled)
   hero/                     HeroSection, HeroScene.client (TresCanvas), HeroSceneContent (three objects + render loop)
-  sections/                 About, Stack, Projects, Contact sections
+  sections/                 About, Stack, Apps, Projects, Contact sections
   site/                     NavBar, SiteFooter, CursorGlow
   timeline/TimelineItem.vue Expandable post
   legal/LegalPage.vue       Text layout of the app pages
@@ -70,6 +70,7 @@ composables/
 plugins/motion.ts           Global directives: v-reveal, v-tilt, v-magnetic
 utils/api.ts                API calls and data types
 utils/company.ts            Company name and app support email
+utils/apps.ts               Published apps shown on the home page
 assets/css/global.scss      Design tokens, base styles, shared utilities and animations
 dynamic-data/files/         projects.json and timeline.json (content source)
 public/img/                 Profile picture, contact icons, tech stack icons

@@ -42,6 +42,7 @@ const links = [
   { name: 'Home', to: '/' },
   { name: 'About', to: '/#about' },
   { name: 'Stack', to: '/#stack' },
+  { name: 'Apps', to: '/#apps' },
   { name: 'Projects', to: '/#projects' },
   { name: 'Contact', to: '/#contact' },
   { name: 'Timeline', to: '/timeline/' }
@@ -210,7 +211,7 @@ onBeforeUnmount(() => {
   }
 }
 
-@media (max-width: 820px) {
+@media (max-width: 1040px) {
   .nav__brand {
     font-size: 0.95rem;
   }

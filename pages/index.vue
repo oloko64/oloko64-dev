@@ -3,6 +3,7 @@
     <HeroSection />
     <AboutSection />
     <StackSection />
+    <AppsSection />
     <ProjectsSection :cards="projects" :loaded="projectsLoaded" />
     <ContactSection />
   </div>

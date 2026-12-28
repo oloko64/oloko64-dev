@@ -1,7 +1,7 @@
 <template>
   <section id="projects" class="section projects">
     <div class="container">
-      <SectionTitle index="03" title="my projects" />
+      <SectionTitle index="04" title="my projects" />
 
       <div v-if="cards.length" class="projects__grid">
         <div v-for="(card, i) in cards" :key="card.title" v-reveal="(i % 3) * 90">

@@ -6,7 +6,6 @@
         <span class="footer__company">{{ COMPANY_NAME }}</span>
       </p>
       <nav class="footer__links" aria-label="Footer">
-        <NuxtLink to="/apps/morsa/">Morsa</NuxtLink>
         <a v-for="link in links" :key="link.name" :href="link.link" target="_blank" rel="noopener">
           {{ link.name }}
         </a>
@@ -73,10 +72,8 @@ const scrollToTop = () => window.scrollTo({ top: 0, behavior: 'smooth' })
 
 .footer__links {
   display: flex;
-  flex-wrap: wrap;
-  gap: 8px 20px;
+  gap: 20px;
   font-size: 0.9rem;
-  white-space: nowrap;
 
   a::before {
     content: '| ';
