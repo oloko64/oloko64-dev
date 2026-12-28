@@ -33,6 +33,9 @@ pnpm generate        # static HTML in .output/public/
 | --- | --- | --- |
 | `/` | `pages/index.vue` | Home: hero → about → stack → projects → contact |
 | `/timeline/` | `pages/timeline.vue` | Timeline of expandable posts with scroll-filled progress line |
+| `/apps/morsa/` | `pages/apps/morsa/index.vue` | Morsa app: publisher, support email, links to the pages below |
+| `/apps/morsa/privacy/` | `pages/apps/morsa/privacy.vue` | Privacy policy of Morsa (English and Portuguese) |
+| `/apps/morsa/terms/` | `pages/apps/morsa/terms.vue` | Terms of service of Morsa (English and Portuguese) |
 | `/404`, `/200` | Nuxt defaults | Prerendered fallback pages |
 
 Navigation links live in `components/site/NavBar.vue`; footer links in `components/site/SiteFooter.vue`.
@@ -46,6 +49,7 @@ layouts/default.vue                  Shared layout: CursorGlow, NavBar, main slo
 pages/
   index.vue                          Home page assembly
   timeline.vue                       Timeline page; loading/error/list states + scroll progress
+  apps/morsa/                        Morsa app page, privacy policy and terms of service
 components/
   ContactForm.vue                    Contact form and send/success/error state
   hero/
@@ -66,6 +70,7 @@ components/
     TerminalGame.vue                 Canvas game runner (keyboard/pointer/pause/restart/high scores)
     BugHunterMount.client.vue        Defers loading BugHunter until idle (requestIdleCallback fallback)
     BugHunter.vue                    Background canvas bug-hunting easter egg + HUD
+  legal/LegalPage.vue                Text layout of the app pages
   timeline/TimelineItem.vue          Expandable timeline post (grid-row transition, links, read more)
   ui/
     AppAlert.vue                     Inline success/error alert
@@ -161,6 +166,8 @@ Timeline JSON keys are kebab-case (`date-published`, `full-content`, `read-time`
 | Add/edit timeline post | `dynamic-data/files/timeline/timeline.json` (kebab-case keys; keep `utils/api.ts` mapping in sync) |
 | Update bio/hero text | `components/sections/AboutSection.vue`, `components/hero/HeroSection.vue` |
 | Add/remove tech icon | `public/img/tech_stack/*.webp` + `components/sections/StackSection.vue` |
+| Change company name or app support email | `utils/company.ts` |
+| Update the Morsa privacy policy or terms | `pages/apps/morsa/`; `PRIVACY.md` in the Morsa repository has the same policy, so change both |
 | Change contact channels | `components/sections/ContactSection.vue` |
 | Change contact form/endpoint | `components/ContactForm.vue`, `utils/api.ts` |
 | Add terminal command | `components/site/DevTerminalPanel.vue` `commands` map |
