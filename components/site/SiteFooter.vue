@@ -3,6 +3,7 @@
     <div class="container footer__inner">
       <p class="footer__copy">
         <span class="footer__prompt">$</span> echo "&copy; {{ year }} Reinaldo Rozato Junior"
+        <span class="footer__company">{{ COMPANY_NAME }}</span>
       </p>
       <nav class="footer__links" aria-label="Footer">
         <a v-for="link in links" :key="link.name" :href="link.link" target="_blank" rel="noopener">
@@ -59,6 +60,10 @@ const scrollToTop = () => window.scrollTo({ top: 0, behavior: 'smooth' })
   margin: 0;
   font-size: 0.85rem;
   color: var(--text-dim);
+}
+
+.footer__company {
+  display: block;
 }
 
 .footer__prompt {

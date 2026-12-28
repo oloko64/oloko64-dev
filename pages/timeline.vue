@@ -1,7 +1,7 @@
 <template>
   <div class="section timeline">
     <div class="container timeline__container">
-      <SectionTitle index="05" title="Timeline" tag="h1" />
+      <SectionTitle index="06" title="Timeline" tag="h1" />
       <p v-reveal class="timeline__lead">
         <span class="timeline__prompt">$</span> git log --oneline --reverse my-journey
       </p>

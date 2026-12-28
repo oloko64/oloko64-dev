@@ -65,7 +65,7 @@ interface Command {
   run: (args: string[]) => void | Promise<void>
 }
 
-const SECTIONS = ['home', 'about', 'stack', 'projects', 'contact', 'timeline']
+const SECTIONS = ['home', 'about', 'stack', 'apps', 'projects', 'contact', 'timeline']
 const promptText = 'guest@oloko64:~$ '
 
 const { fixed, enabled } = useBugHunt()
