@@ -84,6 +84,9 @@ for (const file of htmlFiles) {
   }
 }
 
+// Netlify injects its preview-only Drawer iframe on deploy previews and branch deploys.
+const isNetlifyPreview = ['deploy-preview', 'branch-deploy'].includes(process.env.CONTEXT ?? '')
+
 const contentSecurityPolicy = [
   'default-src \'self\'',
   `script-src 'self'${scriptHashes.size ? ` ${[...scriptHashes].sort().join(' ')}` : ''}`,
@@ -94,7 +97,7 @@ const contentSecurityPolicy = [
   `connect-src 'self' ${DATA_ORIGIN} ${CONTACT_ORIGIN}`,
   'media-src \'self\'',
   'object-src \'none\'',
-  'frame-src \'none\'',
+  isNetlifyPreview ? 'frame-src https://app.netlify.com' : 'frame-src \'none\'',
   'worker-src \'self\'',
   'manifest-src \'self\'',
   'base-uri \'none\'',
