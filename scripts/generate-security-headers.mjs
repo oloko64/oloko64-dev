@@ -54,20 +54,70 @@ async function listHtmlFiles (dir) {
   return files
 }
 
+function findTagEnd (html, start) {
+  let quote = ''
+
+  for (let i = start; i < html.length; i++) {
+    const char = html[i]
+
+    if (quote) {
+      if (char === quote) quote = ''
+    } else if (char === '"' || char === '\'') {
+      quote = char
+    } else if (char === '>') {
+      return i
+    }
+  }
+
+  return -1
+}
+
+function findClosingScriptTag (lowerHtml, start) {
+  let i = start
+
+  while ((i = lowerHtml.indexOf('</script', i)) !== -1) {
+    const delimiter = lowerHtml[i + 8]
+
+    if (delimiter === '>' || delimiter === '/' || (delimiter !== undefined && /\s/.test(delimiter))) {
+      return i
+    }
+
+    i += 8
+  }
+
+  return -1
+}
+
 function inlineScriptHashes (html) {
   const hashes = []
-  const scriptPattern = /<script\b([^>]*)>([\s\S]*?)<\/script\s*>/gi
+  const lowerHtml = html.toLowerCase()
+  let position = 0
 
-  for (const match of html.matchAll(scriptPattern)) {
-    const attributes = match[1]
-    const body = match[2]
+  while (position < html.length) {
+    const start = lowerHtml.indexOf('<script', position)
+    if (start === -1) break
 
-    if (/(?:^|\s)src\s*=/i.test(attributes) || body.length === 0) {
+    const afterName = start + '<script'.length
+    const delimiter = lowerHtml[afterName]
+    if (delimiter !== '>' && delimiter !== '/' && !(delimiter !== undefined && /\s/.test(delimiter))) {
+      position = afterName
       continue
     }
 
-    const digest = createHash('sha256').update(body, 'utf8').digest('base64')
-    hashes.push(`'sha256-${digest}'`)
+    const openEnd = findTagEnd(html, afterName)
+    const closeStart = openEnd === -1 ? -1 : findClosingScriptTag(lowerHtml, openEnd + 1)
+    const closeEnd = closeStart === -1 ? -1 : html.indexOf('>', closeStart + '</script'.length)
+    if (openEnd === -1 || closeStart === -1 || closeEnd === -1) break
+
+    const attributes = html.slice(afterName, openEnd)
+    const body = html.slice(openEnd + 1, closeStart)
+
+    if (body.length > 0 && !/(?:^|\s)src\s*=/i.test(attributes)) {
+      const digest = createHash('sha256').update(body, 'utf8').digest('base64')
+      hashes.push(`'sha256-${digest}'`)
+    }
+
+    position = closeEnd + 1
   }
 
   return hashes
