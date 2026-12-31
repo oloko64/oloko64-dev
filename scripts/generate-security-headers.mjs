@@ -56,7 +56,7 @@ async function listHtmlFiles (dir) {
 
 function inlineScriptHashes (html) {
   const hashes = []
-  const scriptPattern = /<script\b([^>]*)>([\s\S]*?)<\/script>/gi
+  const scriptPattern = /<script\b([^>]*)>([\s\S]*?)<\/script\s*>/gi
 
   for (const match of html.matchAll(scriptPattern)) {
     const attributes = match[1]
