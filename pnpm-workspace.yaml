@@ -1,7 +1,10 @@
 # pnpm 12 config. Settings live here, not in package.json#pnpm.
 #
 # Security overrides for transitive dependencies:
-# - tar and minimatch are pinned to patched, mature releases.
+# - tar, minimatch, node-forge, glob, and @isaacs/nonrecursive-glob-match are pinned
+#   to patched, mature releases.
+# - @vercel/nft still allows only glob 14.x, whose remaining advisories are fixed in
+#   15.x. The build tests verify compatibility with glob 15.
 # - readdir-glob 3.x depends on vulnerable minimatch 10.x; 4.0.1 uses minimatch 11.
 # - @mapbox/node-pre-gyp 2.0.3 still depends on vulnerable tar 7.x and uses tar 7's
 #   stream/callback API. Upstream merged tar 8 support in v3.0.0, but npm still only
@@ -17,7 +20,13 @@ allowBuilds:
   esbuild: true
 
 overrides:
+  "@isaacs/nonrecursive-glob-match": "1.1.15"
   "@mapbox/node-pre-gyp": "github:mapbox/node-pre-gyp#75b1a736847ca65c7d59d6ae16543a835eb20227"
-  minimatch: "11.0.22"
+  glob: "15.0.20"
+  minimatch: "11.0.31"
+  node-forge: "1.7.0"
   readdir-glob: "4.0.1"
-  tar: "8.2.0"
+  tar: "8.2.3"
+
+minimumReleaseAgeExclude:
+  - "@isaacs/nonrecursive-glob-match@1.1.15"
